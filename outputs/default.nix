@@ -41,4 +41,3 @@ in
     };
   }
 )
-// (import ./apps/nvim.nix inputs)

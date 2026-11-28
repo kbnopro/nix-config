@@ -1,20 +1,18 @@
-{
-  colors,
+args@{
   lib,
   ...
 }:
 let
-  inherit (lib.nvim.dag) entryBefore;
+  inherit (lib.nvim.dag) entryBefore entryAfter;
 in
 {
   vim = {
     options.termguicolors = true;
-
     startPlugins = [ "tokyonight" ];
 
     luaConfigRC.theme = entryBefore [ "pluginConfigs" "lazyConfigs" ] (
-      if (colors ? withHashtag) then
-        with colors.withHashtag;
+      if (args ? colors) then
+        with args.colors.withHashtag;
         # lua
         ''
           local util = require("tokyonight.util")
@@ -42,10 +40,16 @@ in
               }
             end,
           })
-          vim.cmd.colorscheme("tokyonight")
         ''
       else
         ""
+    );
+
+    luaConfigRC.setTheme = entryAfter [ "theme" ] (
+      # lua
+      ''
+        vim.cmd.colorscheme("tokyonight-night")
+      ''
     );
   };
 }

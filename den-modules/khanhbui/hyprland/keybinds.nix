@@ -11,6 +11,11 @@
         ;
     in
     {
+      home.packages = with pkgs; [
+        playerctl
+        grimblast
+      ];
+
       wayland.windowManager.hyprland.settings = {
         bind = lib.flatten [
           # Window focus

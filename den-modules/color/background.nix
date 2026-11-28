@@ -37,7 +37,7 @@
                 };
                 backgroundPath = lib.mkOption {
                   type = lib.types.path;
-                  default = ../../background-images/cute-anime-thingy.png;
+                  default = nixosArgs.config.backgroundPath;
                   readOnly = true;
                 };
                 backgroundCropGravity = lib.mkOption {
