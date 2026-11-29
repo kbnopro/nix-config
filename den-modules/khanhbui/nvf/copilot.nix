@@ -1,10 +1,10 @@
 {
   nvf.modules.full =
-    _nvfArgs@{ pkgs, ... }:
+    _nvfArgs@{ pkgs, config, ... }:
     {
-      config.vim.assistant.copilot = {
+      vim.assistant.copilot = {
         enable = true;
-        cmp.enable = true;
+        cmp.enable = config.vim.autocomplete.blink-cmp.enable;
         setupOpts = {
           filetypes = {
             markdown = true;

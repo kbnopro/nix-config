@@ -7,10 +7,10 @@
 {
   options = {
     nvf.modules = {
-      minimal = lib.mkOption {
+      base = lib.mkOption {
         type = lib.types.deferredModule;
         apply = module: {
-          key = "minimal";
+          key = "base";
           imports = [ module ];
         };
         default = { };
@@ -18,7 +18,7 @@
 
       full = lib.mkOption {
         type = lib.types.deferredModuleWith {
-          staticModules = [ config.nvf.modules.minimal ];
+          staticModules = [ config.nvf.modules.base ];
         };
         apply = module: {
           key = "full";
@@ -56,19 +56,19 @@
               };
             };
 
-            nvimWrapper = pkgs.writeShellScriptBin "nvim-new" ''
-              exec ${lib.getExe' nvf.neovim "nvim"} "$@"
-            '';
           in
-          {
-            home.packages = [
-              nvimWrapper
-            ];
+          lib.mkIf (homeArgs.config.nvf != { }) {
+            home = {
+              packages = [
+                nvf.neovim
+              ];
+              sessionVariables.EDITOR = lib.getExe' nvf.neovim "nvim";
+            };
           };
       };
 
     users.khanhbui = {
-      home.base.nvf.imports = [ config.nvf.modules.minimal ];
+      home.base.nvf.imports = [ config.nvf.modules.base ];
       home.gui.nvf.imports = [ config.nvf.modules.full ];
     };
   };

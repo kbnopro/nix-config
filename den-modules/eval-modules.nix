@@ -22,7 +22,9 @@
           default = cfg.fn (
             cfg.args
             // {
-              modules = cfg.args.modules ++ [ cfg.module ];
+              modules =
+                # cfg.args.modules ++
+                [ cfg.module ];
             }
           );
         };

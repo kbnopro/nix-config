@@ -22,9 +22,10 @@
               # where to set nixpkgs version (stable, unstable, etc.)
               fn = import "${inputs.nixpkgs}/nixos/lib/eval-config.nix";
               args = {
-                # system = null;
+                system = null;
               }
-              // ((import ../outputs/hosts/${name}/outputs.nix inputs).configuration);
+              # // ((import ../outputs/hosts/${name}/outputs.nix inputs).configuration)
+              ;
             };
           }
         )
@@ -56,21 +57,25 @@
 
   config = {
     flake = {
-      nixosConfigurations =
-        config.nixos.configurations
-        |> lib.mapAttrs' (
-          name:
-          { configuration, ... }:
-          let
-            # Modify your name here (e.g., adding a prefix, suffix, or mapping it)
-            newName = "${name}-dendritic";
 
-          in
-          {
-            name = newName;
-            value = configuration;
-          }
-        );
+      nixosConfigurations =
+        config.nixos.configurations |> lib.mapAttrs (name: { configuration, ... }: configuration);
+
+      # nixosConfigurations =
+      #   config.nixos.configurations
+      #   |> lib.mapAttrs' (
+      #     name:
+      #     { configuration, ... }:
+      #     let
+      #       # Modify your name here (e.g., adding a prefix, suffix, or mapping it)
+      #       newName = "${name}-dendritic";
+      #
+      #     in
+      #     {
+      #       name = newName;
+      #       value = configuration;
+      #     }
+      #   );
     };
   };
 }

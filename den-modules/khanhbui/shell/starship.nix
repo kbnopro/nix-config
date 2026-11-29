@@ -19,13 +19,12 @@
         attrs: lib.mapAttrs' (name: value: lib.nameValuePair (camelToSnake name) value) attrs;
 
       colors =
-        hmArgs.config.background.colors.withHashtag
-        |> (lib.filterAttrs (k: v: lib.isString v))
-        |> camelAttrsToSnake;
+        hmArgs.config.colors.withHashtag |> (lib.filterAttrs (k: v: lib.isString v)) |> camelAttrsToSnake;
     in
     {
       programs.starship = {
         enable = true;
+        enableFishIntegration = true;
         settings = {
           palettes.custom = colors;
           palette = "custom";

@@ -1,4 +1,3 @@
-{ ... }:
 {
   vim.languages.lua = {
     extraDiagnostics.enable = true;

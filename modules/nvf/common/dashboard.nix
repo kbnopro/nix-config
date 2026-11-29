@@ -88,7 +88,7 @@ let
       {
         sc = "q";
         txt = "  Quit";
-        keybind = ''<cmd> qa <cr>'';
+        keybind = "<cmd> qa <cr>";
       }
     ];
   };

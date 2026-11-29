@@ -3,7 +3,7 @@
     hmArgs:
     let
       # Lazygit seems to use a mixture of self config + color from the terminal
-      colors = hmArgs.config.background.colors;
+      colors = hmArgs.config.colors;
     in
     {
       home.shellAliases.lazygit = "lg";

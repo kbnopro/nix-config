@@ -1,5 +1,4 @@
 { ... }:
-
 {
   config.vim = {
     mini.pairs = {
