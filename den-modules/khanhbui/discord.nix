@@ -1,4 +1,11 @@
 {
+  perSystem = {
+    nixpkgs.config.allowUnfreePackages = [
+      "discord"
+      "discord-unwrapped"
+    ];
+  };
+
   users.khanhbui.home.gui = {
     programs.discord = {
       enable = true;

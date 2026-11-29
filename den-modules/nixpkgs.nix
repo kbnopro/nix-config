@@ -15,13 +15,6 @@
       imports = [ "${inputs.nixpkgs}/nixos/modules/misc/nixpkgs.nix" ];
       nixpkgs.hostPlatform = { inherit system; };
       legacyPackages = pkgs;
-      # TODO: move this to corresponding module after migrating nvf to dendritic
-      nixpkgs.config.allowUnfreePackages = [
-        "copilot-language-server"
-        "spotify"
-        "discord"
-        "discord-unwrapped"
-      ];
     };
 
   nixos.modules.base =

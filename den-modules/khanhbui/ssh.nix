@@ -33,5 +33,4 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAnRVsEqCtimaMAatcbJqNsQiJB78VeQgoCr3pNF2AVB khanhbui@kb-fw13p"
     ];
   };
-
 }

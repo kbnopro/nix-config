@@ -1,4 +1,10 @@
 { inputs, ... }: {
+  perSystem = {
+    nixpkgs.config.allowUnfreePackages = [
+      "spotify"
+    ];
+  };
+
   users.khanhbui.home.gui =
     _hmArgs@{ pkgs, config, ... }:
     let

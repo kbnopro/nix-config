@@ -1,4 +1,10 @@
 {
+  perSystem = {
+    nixpkgs.config.allowUnfreePackages = [
+      "copilot-language-server"
+    ];
+  };
+
   nvf.modules.full =
     _nvfArgs@{ pkgs, config, ... }:
     {
