@@ -27,7 +27,7 @@
           main-elevated           = ${surfaceContainerHigh}
           card                    = ${surfaceContainerHigh}
 
-          sidebar                 = ${surfaceContainerLowest}" ; bottom part of sky
+          sidebar                 = ${surfaceContainerLowest} ; bottom part of sky
           sidebar-alt             = ${surfaceContainerHigh} ; top part of sky
 
           text                    = ${onSurface}
