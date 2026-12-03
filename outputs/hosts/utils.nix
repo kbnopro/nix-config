@@ -31,20 +31,20 @@ let
         applyOverlays
         ../../modules/background
       ];
-      nixpkgs.config.allowUnfree = true;
+      # nixpkgs.config.allowUnfree = true;
       nix.settings.experimental-features = [
         "nix-command"
         "flakes"
         "pipe-operators"
       ];
       # temporary workaround for electron 38.8.4, which is required by rstudio
-      nixpkgs.config.permittedInsecurePackages = [
-        "electron-38.8.4"
-      ];
+      # nixpkgs.config.permittedInsecurePackages = [
+      #   "electron-38.8.4"
+      # ];
     };
 
 in
-{
+rec {
   inherit mylib specialArgs;
 
   mkDarwinSystem =
@@ -82,13 +82,13 @@ in
       ++ extraModules;
     };
 
-  mkNixOSSystem =
+  mkNixOSConfig =
     {
       configuration,
       homeManagerUsers ? { },
       extraModules ? [ ],
     }:
-    nixpkgs.lib.nixosSystem {
+    {
       inherit specialArgs;
 
       system = "x86_64-linux";
@@ -100,7 +100,6 @@ in
         {
           home-manager = {
             sharedModules = [
-              spicetify-nix.homeManagerModules.spicetify
               ../../modules/home
             ];
             extraSpecialArgs = specialArgs;
@@ -112,4 +111,14 @@ in
       ]
       ++ extraModules;
     };
+
+  mkNixOSSystem =
+    {
+      configuration,
+      homeManagerUsers ? { },
+      extraModules ? [ ],
+    }:
+    nixpkgs.lib.nixosSystem (mkNixOSConfig {
+      inherit configuration homeManagerUsers extraModules;
+    });
 }

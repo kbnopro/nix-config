@@ -3,71 +3,76 @@
   ...
 }:
 {
-  imports = [
-    # Include the results of the hardware scan.
-    ./hardware-configuration.nix
-  ];
+  # imports = [
+  #   # Include the results of the hardware scan.
+  #   ./hardware-configuration.nix
+  # ];
+  #
+  # swapDevices = [
+  #   {
+  #     device = "/.swapfile";
+  #     size = 32 * 1024;
+  #   }
+  # ];
+  #
+  # boot.resumeDevice = "/dev/disk/by-label/NIXROOT";
+  # boot.kernelParams = [ "resume_offset=103385088" ];
+  #
+  # # Use the systemd-boot EFI boot loader.
+  # boot.loader.systemd-boot.enable = true;
+  # boot.loader.efi.canTouchEfiVariables = true;
+  # boot.loader.systemd-boot.configurationLimit = 5;
+  # boot.loader.systemd-boot.consoleMode = "0";
+  # boot.loader.systemd-boot.windows."11" = {
+  #   title = "Windows 11";
+  #   efiDeviceHandle = "HD0b";
+  # };
+  #
+  # # Use latest kernel.
+  # boot.kernelPackages = pkgs.linuxPackages_latest;
+  #
+  # networking.hostName = "kb-fw13p"; # Define your hostname.
+  # networking.networkmanager.enable = true; # Easiest to use and most distros use this by default.
 
-  swapDevices = [
-    {
-      device = "/.swapfile";
-      size = 32 * 1024;
-    }
-  ];
+  # hardware.bluetooth.enable = true;
 
-  boot.resumeDevice = "/dev/disk/by-label/NIXROOT";
-  boot.kernelParams = [ "resume_offset=103385088" ];
+  # services = {
+  # autologin
+  # getty.autologinUser = "khanhbui";
 
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.systemd-boot.configurationLimit = 5;
-  boot.loader.systemd-boot.consoleMode = "0";
-  boot.loader.systemd-boot.windows."11" = {
-    title = "Windows 11";
-    efiDeviceHandle = "HD0b";
-  };
+  #services
+  # dbus.implementation = "broker";
+  # keyd.enable = true;
+  # tpm-fido.enable = true;
+  # fwupd.enable = true;
+  # tailscale.enable = true;
+  # openssh.enable = true;
+  # upower.enable = true;
+  # tlp.enable = true;
+  # };
 
-  # Use latest kernel.
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # programs = {
+  # hyprland.enable = true;
+  # fish.enable = true;
+  # unimelb-vpn.enable = true;
+  # };
 
-  networking.hostName = "kb-fw13p"; # Define your hostname.
-  networking.networkmanager.enable = true; # Easiest to use and most distros use this by default.
-
-  hardware.bluetooth.enable = true;
-
-  services = {
-    # autologin
-    getty.autologinUser = "khanhbui";
-
-    #services
-    dbus.implementation = "broker";
-    keyd.enable = true;
-    # tpm-fido.enable = true;
-    fwupd.enable = true;
-    tailscale.enable = true;
-    openssh.enable = true;
-    upower.enable = true;
-    tlp.enable = true;
-  };
-
-  programs = {
-    hyprland.enable = true;
-    fish.enable = true;
-    unimelb-vpn.enable = true;
-  };
+  # environment.systemPackages = with pkgs; [
+  #   android-tools
+  #   scrcpy
+  # ];
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.khanhbui = {
-    isNormalUser = true;
-    extraGroups = [
-      "wheel" # Enable ‘sudo’ for the user.
-      "networkmanager" # Allow managing network
-    ];
-    shell = pkgs.fish;
-  };
+  # users.users.khanhbui = {
+  #   isNormalUser = true;
+  #   extraGroups = [
+  #     # "wheel" # Enable ‘sudo’ for the user.
+  #     # "networkmanager" # Allow managing network
+  #   ];
+  #   shell = pkgs.fish;
+  # };
 
-  networking.firewall.enable = true;
+  # networking.firewall.enable = true;
 
   # Uni VM
   # virtualisation.isolated-vm.enable = true;
@@ -80,6 +85,6 @@
   # and migrated your data accordingly.
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "25.05"; # Did you read the comment?
+  # system.stateVersion = "25.05"; # Did you read the comment?
 
 }
