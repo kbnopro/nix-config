@@ -1,6 +1,6 @@
 {
   users.khanhbui.home.gui =
-    _homeArgs@{ pkgs, ... }:
+    _hmArgs@{ pkgs, ... }:
     let
       inherit (pkgs.callPackage ./utils.pkg.nix { }) mkBind;
     in

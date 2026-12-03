@@ -1,6 +1,6 @@
 {
   users.khanhbui.home.gui =
-    homeArgs@{ config, ... }:
+    hmArgs@{ config, ... }:
     let
       colors = config.colors;
     in

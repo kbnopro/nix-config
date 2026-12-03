@@ -1,6 +1,6 @@
 {
   users.khanhbui.home.gui =
-    _homeArgs@{ pkgs, ... }:
+    _hmArgs@{ pkgs, ... }:
     {
       home.packages = with pkgs; [
         rose-pine-hyprcursor

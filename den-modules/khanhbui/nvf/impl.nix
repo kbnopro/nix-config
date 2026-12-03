@@ -31,7 +31,7 @@
 
   config = {
     homeManager.modules.base =
-      homeArgs@{ pkgs, ... }:
+      hmArgs@{ pkgs, ... }:
       {
         options.nvf = lib.mkOption {
           type = lib.types.deferredModule;
@@ -44,12 +44,12 @@
 
         config =
           let
-            colors = homeArgs.config.colors;
+            colors = hmArgs.config.colors;
 
             nvf = inputs.nvf.lib.neovimConfiguration {
               inherit pkgs;
               modules = [
-                homeArgs.config.nvf
+                hmArgs.config.nvf
               ];
               extraSpecialArgs = {
                 inherit colors inputs;
@@ -57,7 +57,7 @@
             };
 
           in
-          lib.mkIf (homeArgs.config.nvf != { }) {
+          lib.mkIf (hmArgs.config.nvf != { }) {
             home = {
               packages = [
                 nvf.neovim

@@ -564,7 +564,7 @@
     in
     {
       # TODO: Configure terminal, check if that replace ghostty
-      programs.zellij = {
+      programs.zellij = with colors.withHashtag; {
         enable = true;
         enableFishIntegration = true;
         exitShellOnExit = true;
@@ -580,7 +580,38 @@
           stacked_pane_list = false;
           bars_hidden_on_start = "all";
 
-          themes.custom = with colors.withHashtag; {
+          terminal = {
+            font = "SpaceMono Nerd Font";
+            font_size = 11;
+            opacity = colors.opacity;
+            padding_top = 12;
+            padding_bottom = 12;
+            padding_left = 16;
+            padding_right = 16;
+            theme = {
+              foreground = onSurface;
+              background = surface;
+              cursor = onSurface;
+              black = term0;
+              red = term1;
+              green = term2;
+              yellow = term3;
+              blue = term4;
+              magenta = term5;
+              cyan = term6;
+              white = term7;
+              bright_black = term8;
+              bright_red = term9;
+              bright_green = term10;
+              bright_yellow = term11;
+              bright_blue = term12;
+              bright_magenta = term13;
+              bright_cyan = term14;
+              bright_white = term15;
+            };
+          };
+
+          themes.custom = {
             # We use the default ansi16, and then custom it to our will
             text_unselected = {
               base = term15;
