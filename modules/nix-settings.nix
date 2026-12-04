@@ -9,6 +9,9 @@
       type = lib.types.listOf lib.types.singleLineStr;
       default = [ ];
     };
+    trusted-users = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+    };
   };
   config = {
     nix.settings = {
@@ -17,6 +20,7 @@
         "flakes"
         "pipe-operators"
       ];
+      trusted-users = [ "khanhbui" ];
     };
 
     nixos.modules.base = {

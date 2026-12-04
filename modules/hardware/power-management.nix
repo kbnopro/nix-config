@@ -25,4 +25,8 @@
     # Protect the valuable SSD
     systemd.sleep.settings.Sleep.HibernateDelaySec = "12h";
   };
+
+  config.nixos.modules.base = {
+    services.logind.settings.Login.HandleLidSwitch = "ignore";
+  };
 }

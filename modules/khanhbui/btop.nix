@@ -12,18 +12,3 @@
     };
   };
 }
-
-# TODO: add this to nvidia module
-# (lib.mkIf cfg.enableNvidia {
-#   programs.btop.package = (
-#     pkgs.symlinkJoin {
-#       name = "btop-wrapped";
-#       paths = [ pkgs.btop ];
-#       buildInputs = [ pkgs.makeWrapper ];
-#       postBuild = ''
-#         wrapProgram $out/bin/btop \
-#           --prefix LD_LIBRARY_PATH : "${pkgs.linuxPackages.nvidia_x11}/lib"
-#       '';
-#     }
-#   );
-# })
