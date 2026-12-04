@@ -8,7 +8,9 @@
   flake.deploy.nodes.xps15 = {
     hostname = "kb-xps15";
     sshUser = "khanhbui";
-    interactiveSudo = true;
+    sshOpts = [
+      "-A"
+    ];
     profiles.system = {
       user = "root";
       path = inputs.deploy-rs.lib.x86_64-linux.activate.nixos config.flake.nixosConfigurations.xps15;
@@ -86,6 +88,8 @@
         '';
 
         services.openssh.publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOKwJ+LVbMQzb3AymdO6ofhOjME0Z6lxvf3ZDOX/jFX+ root@kb-xps15";
+
+        security.pam.sshAgentAuth.enable = true;
       };
   };
 
