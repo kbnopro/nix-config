@@ -18,6 +18,9 @@
         "Host *" = {
           IdentityFile = "${hmArgs.config.home.homeDirectory}/.ssh/id_ed25519";
           AddKeysToAgent = "5m";
+          # Detect dead/stale connections instead of reusing a wedged
+          ServerAliveInterval = 30;
+          ServerAliveCountMax = 3;
         };
       };
     };
