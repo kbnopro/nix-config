@@ -89,7 +89,9 @@
 
         services.openssh.publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOKwJ+LVbMQzb3AymdO6ofhOjME0Z6lxvf3ZDOX/jFX+ root@kb-xps15";
 
+        # TODO: this might be moved to a dedicated module
         security.pam.sshAgentAuth.enable = true;
+        services.tailscale.useRoutingFeatures = "server";
       };
   };
 
