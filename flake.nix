@@ -2,7 +2,10 @@
   description = "kb's systems";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-unstable";
+    # Pinned to the first master commit shipping llama.cpp 1.1.1, which adds
+    # Qwen4 support. nixos-unstable still has 1.1.0. Revert to
+    # "nixpkgs/nixos-unstable" once it catches up (>= 4e8fb7ec).
+    nixpkgs.url = "github:NixOS/nixpkgs/4e8fb7ec6c3a95ccc65b25cf193af99e23d96366";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -42,7 +45,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:vic/import-tree";
-
+    microvm = {
+      url = "github:microvm-nix/microvm.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: (import ./outputs.nix inputs);
