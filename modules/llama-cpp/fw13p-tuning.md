@@ -69,8 +69,9 @@ single preset, `qwen4-35b-a3b-fast` (see the engram bullet below).
 - `mmproj-auto = false`: vision is intentionally disabled here and handled by
   another model. The OpenCode provider advertises text input only.
 - MoE: all experts on the iGPU (`n-cpu-moe = 0`) beat any CPU split in the
-  benchmark below (31 vs 24 tok/s at 8). Costs ~1 GiB extra RAM. Fallback if
-  memory pressure bites: `n-cpu-moe = 2` (~27 tok/s).
+  benchmark below (31 vs 24 tok/s at 8). `n-cpu-moe` is a speed knob only, not
+  a RAM knob: on UMA the experts occupy the same physical RAM whether computed
+  on the iGPU or the CPU (see "n-cpu-moe does not save RAM" below).
 - KV cache is q8_0: it halves the cache bytes and relieves pressure on the
   32 GiB of shared LPDDR5X. Quantized V requires flash attention, so pin
   `flash-attn = true`.
@@ -110,8 +111,11 @@ n-cpu-moe sweep (threads 8, poll 50) — lower is better:
 
 All experts on the iGPU is the clear winner (+~30% gen, +~80% prompt
 processing: 116 vs 65 tok/s). Generation was CPU-bound, not
-memory-bandwidth-bound. It costs ~1 GiB extra RAM (24.1 vs 23.0 GiB used,
-7.5 GiB still available). Draft acceptance also improves: 0.55 vs 0.44.
+memory-bandwidth-bound. The ~1 GiB delta measured here (24.1 vs 23.0 GiB
+used, 7.5 GiB still available) is GPU-side buffer/alignment overhead, not
+expert storage, and sits inside the ±10–20% run-to-run drift; it is not RAM
+that CPU offload can reclaim (see "n-cpu-moe does not save RAM" below).
+Draft acceptance also improves: 0.55 vs 0.44.
 
 threads sweep at n-cpu-moe 0: 4 -> 30.6, 6 -> 31.4, 8 -> 31.0, 10 -> 31.1,
 12 -> 31.1. Flat within noise, so the global 8 stays.
@@ -258,6 +262,28 @@ answer quality:
   measured effect was moving draft acceptance, and it cost speed and disk. The
   preset keeps IQ4_NL + `none`. The 21.76 GB download can be deleted:
   `sudo rm /var/cache/llama-cpp/models--unsloth--Qwen4-35B-A3B-GGUF/engram-Q8_0.gguf_file`.
+
+### n-cpu-moe does not save RAM — corrected (2026-12-06)
+
+Earlier notes claimed `n-cpu-moe = 0` costs ~1 GiB extra RAM and offered
+`n-cpu-moe = 2` as a fallback when memory pressure bites. That is wrong.
+
+Live checks, 2026-12-06: with `--n-cpu-moe 2` on the running worker the
+footprint did not drop — ~27 GiB used, ~3 GiB available, ~2 GiB swap in use.
+After restarting the service on `--n-cpu-moe 0` (the source config) the state
+is the same or worse: ~28 GiB used, ~2.7 GiB available, ~3.1 GiB swap in use,
+with a 30K-token context resident and generation running (~23 tok/s, draft
+acceptance 0.65).
+
+Reason: this box is UMA — CPU and iGPU draw from the same 32 GiB LPDDR5X
+pool, there is no discrete VRAM. Expert weights are resident in RAM whether
+computed by the iGPU or the CPU; placement changes where they are computed,
+not how much they occupy. The ~1 GiB seen in the 2026-12-04/05 sweep is
+GPU-side buffer/alignment overhead at `n-cpu-moe 0`, not expert storage, and
+is inside the ±10–20% run-to-run drift.
+
+So `n-cpu-moe` trades speed only (0 fastest at ~31 tok/s, 2 at ~27); raising
+it does not relieve memory pressure.
 
 ## Backend and offload conclusions
 
