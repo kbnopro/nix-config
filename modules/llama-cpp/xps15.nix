@@ -84,6 +84,16 @@
           Nice = 5;
         };
       };
+      services.tailscale.serve = {
+        enable = true;
+        services = {
+          llama-cpp = {
+            endpoints = {
+              "tcp:8080" = "http://127.0.0.1:8080/v1";
+            };
+          };
+        };
+      };
 
       home-manager.sharedModules = [
         {
@@ -99,5 +109,6 @@
           };
         }
       ];
+
     };
 }
