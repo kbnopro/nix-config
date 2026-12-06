@@ -14,6 +14,7 @@
 
         settings = {
           PasswordAuthentication = false;
+          StreamLocalBindUnlink = true;
         };
       };
 

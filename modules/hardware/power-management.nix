@@ -19,8 +19,7 @@
         };
       };
       upower.enable = true;
-      logind.settings.Login.HandleLidSwitch = lib.mkDefault "suspend-then-hibernate";
-      logind.settings.Login.HandleLidSwitchExternalPower = lib.mkDefault "ignore";
+      logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
     };
 
     # Protect the valuable SSD
@@ -28,6 +27,6 @@
   };
 
   config.nixos.modules.base = {
-    services.logind.settings.Login.HandleLidSwitch = "ignore";
+    services.logind.settings.Login.HandleLidSwitch = lib.mkDefault "ignore";
   };
 }

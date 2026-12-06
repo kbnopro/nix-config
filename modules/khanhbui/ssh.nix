@@ -22,11 +22,17 @@
           ServerAliveInterval = 30;
           ServerAliveCountMax = 3;
         };
+        "Host kb-*" = {
+          RemoteForward = [
+            "/run/user/1000/gnupg/S.gpg-agent /run/user/1000/gnupg/S.gpg-agent.extra"
+          ];
+          ForwardAgent = true;
+        };
       };
     };
+  };
 
-    # This is needed for AddKeysToAgent to work
-    # TODO: Might want to setup ssh forwarding
+  users.khanhbui.home.gui = {
     services.ssh-agent.enable = true;
   };
 
