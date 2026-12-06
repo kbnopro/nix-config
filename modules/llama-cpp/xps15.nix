@@ -87,9 +87,9 @@
       services.tailscale.serve = {
         enable = true;
         services = {
-          llama-cpp = {
+          llama-cpp-xps15 = {
             endpoints = {
-              "tcp:8080" = "http://127.0.0.1:8080/v1";
+              "tcp:8080" = "http://127.0.0.1:8080";
             };
           };
         };
