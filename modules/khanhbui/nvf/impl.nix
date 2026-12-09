@@ -30,6 +30,10 @@
   };
 
   config = {
+    flake-file.inputs.nvf = {
+      url = "github:notashelf/nvf";
+    };
+
     homeManager.modules.base =
       hmArgs@{ pkgs, ... }:
       {

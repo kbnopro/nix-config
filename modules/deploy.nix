@@ -1,10 +1,13 @@
 {
   config,
-  lib,
   inputs,
   ...
 }:
 {
+  flake-file.inputs.deploy-rs = {
+    url = "github:serokell/deploy-rs";
+  };
+
   perSystem = { pkgs, system, ... }: {
     apps = {
       deploy-rs = inputs.deploy-rs.apps.${system}.default;

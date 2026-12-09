@@ -10,6 +10,10 @@
   };
 
   config = {
+    flake-file.inputs.globalprotect-openconnect = {
+      url = "github:yuezk/GlobalProtect-openconnect";
+    };
+
     nixos.modules.unimelb-vpn =
       _nixosArgs@{
         pkgs,

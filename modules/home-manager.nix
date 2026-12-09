@@ -26,6 +26,10 @@
   };
 
   config = {
+    flake-file.inputs.home-manager = {
+      url = "github:nix-community/home-manager";
+    };
+
     _module.args.homeManager = import "${inputs.home-manager}/lib" { inherit lib; };
 
     homeManager.modules.base = {

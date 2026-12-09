@@ -10,6 +10,10 @@
   };
 
   config = {
+    flake-file.inputs.aagl = {
+      url = "github:ezKEa/aagl-gtk-on-nix";
+    };
+
     nixos.modules.aagl = {
       imports = [ inputs.aagl.nixosModules.default ];
       boot.kernelModules = [ "ntsync" ];

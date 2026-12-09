@@ -1,22 +1,14 @@
-{
+{ inputs, ... }: {
+  flake-file.inputs.vim-zellij-navigator-wasm = {
+    type = "file";
+    url = "https://github.com/hiasr/vim-zellij-navigator/releases/download/0.3.0/vim-zellij-navigator.wasm";
+    flake = false;
+  };
+
   users.khanhbui.home.base =
-    hmArgs@{ pkgs, config, ... }:
+    _hmArgs@{ pkgs, config, ... }:
     let
-      wasm = pkgs.stdenv.mkDerivation rec {
-        pname = "vim-zellij-navigator-wasm";
-        version = "0.3.0";
-
-        src = pkgs.fetchurl {
-          url = "https://github.com/hiasr/vim-zellij-navigator/releases/download/${version}/vim-zellij-navigator.wasm";
-          hash = "sha256-d+Wi9i98GmmMryV0ST1ddVh+D9h3z7o0xIyvcxwkxY0=";
-        };
-
-        dontUnpack = true;
-
-        installPhase = ''
-          cp -v "$src" "$out"
-        '';
-      };
+      wasm = inputs.vim-zellij-navigator-wasm;
 
       mkNode = args: children: {
         _args = args;

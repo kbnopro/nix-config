@@ -1,4 +1,6 @@
 { inputs, ... }: {
+  flake-file.inputs.spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+
   perSystem = {
     nixpkgs.config.allowUnfreePackages = [
       "spotify"

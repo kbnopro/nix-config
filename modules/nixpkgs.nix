@@ -5,6 +5,11 @@
   ...
 }:
 {
+  # Pinned to the first master commit shipping llama.cpp 1.1.1, which adds
+  # Qwen4 support. nixos-unstable still has 1.1.0. Revert to
+  # "nixpkgs/nixos-unstable" once it catches up (>= 4e8fb7ec).
+  flake-file.inputs.nixpkgs.url = "github:NixOS/nixpkgs/4e8fb7ec6c3a95ccc65b25cf193af99e23d96366";
+
   perSystem =
     {
       system,
