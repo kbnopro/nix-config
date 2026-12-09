@@ -1,4 +1,3 @@
-# Tuning notes: modules/llama-cpp/fw13p-tuning.md
 {
   nixos.configurations.fw13p.module =
     { pkgs, ... }:
@@ -14,16 +13,27 @@
         ubatch-size = 1024;
         n-gpu-layers = 99;
         n-cpu-moe = 0;
+        cache-ram = 512;
         override-tensor = "per_layer_token_embd=CPU";
         spec-type = "draft-mtp";
-        spec-draft-hf = "ggml-org/Qwen4-35B-A3B-GGUF";
-        spec-draft-model = "mtp-Qwen4-35B-A3B-Q4_0.gguf";
+        spec-draft-hf = "unsloth/Qwen4-35B-A3B-GGUF";
+        spec-draft-model = "MTP/mtp-Qwen4-35B-A3B-Q4_K.gguf";
         spec-draft-n-max = 2;
         flash-attn = true;
         cache-type-k = "q8_0";
         cache-type-v = "q8_0";
         sleep-idle-seconds = 300;
         load-on-startup = false;
+        load-mode = "mmap";
+        lazy-mode = "on";
+
+        reasoning = "on";
+        temperature = 1.0;
+        top-p = 0.95;
+        top-k = 20;
+        min-p = 0.0;
+        presence-penalty = 0.0;
+        repeat-penalty = 1.0;
       };
 
       modelsPreset = (pkgs.formats.ini { }).generate "llama-cpp-models.ini" {
@@ -33,24 +43,7 @@
           parallel = 1;
         };
 
-        "qwen4-35b-a3b-fast" = qwen4 // {
-          load-mode = "none";
-          lazy-mode = "on";
-        };
-      };
-
-      opencodeModel = name: {
-        inherit name;
-        capabilities = {
-          tools = true;
-          input = [ "text" ];
-          output = [ "text" ];
-        };
-        limit = {
-          context = 65536;
-          output = 8192;
-        };
-        compatibility.maxTokensField = "max_tokens";
+        "qwen4-35b-a3b" = qwen4;
       };
     in
     {
@@ -87,7 +80,58 @@
               package = "@opencode/ai/providers/openai-compatible";
               settings.baseURL = "http://127.0.0.1:8080/v1";
               models = {
-                qwen4-35b-a3b-fast = opencodeModel "Qwen4-35B-A3B";
+                qwen4-35b-a3b = {
+                  name = "Qwen4-35B-A3B";
+                  capabilities = {
+                    tools = true;
+                    input = [ "text" ];
+                    output = [ "text" ];
+                    reasoning = {
+                      supported = true;
+                    };
+                  };
+                  limit = {
+                    context = 65536;
+                    output = 8192;
+                  };
+                  compatibility.maxTokensField = "max_tokens";
+                  settings.reasoningEffort = "high";
+                  body.chat_template_kwargs.enable_thinking = true;
+                  variants = [
+                    {
+                      id = "off";
+                      settings.reasoningEffort = "none";
+                      body.chat_template_kwargs = {
+                        reasoning_effort = "off";
+                        enable_thinking = false;
+                      };
+                    }
+                    {
+                      id = "low";
+                      settings.reasoningEffort = "low";
+                      body.chat_template_kwargs = {
+                        reasoning_effort = "low";
+                        enable_thinking = true;
+                      };
+                    }
+                    {
+                      id = "high";
+                      settings.reasoningEffort = "high";
+                      body.chat_template_kwargs = {
+                        reasoning_effort = "high";
+                        enable_thinking = true;
+                      };
+                    }
+                    {
+                      id = "xhigh";
+                      settings.reasoningEffort = "xhigh";
+                      body.chat_template_kwargs = {
+                        reasoning_effort = "xhigh";
+                        enable_thinking = true;
+                      };
+                    }
+                  ];
+                };
               };
             };
           };

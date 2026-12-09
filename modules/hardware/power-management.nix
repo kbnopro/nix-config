@@ -20,6 +20,7 @@
       };
       upower.enable = true;
       logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
+      logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
     };
 
     # Protect the valuable SSD

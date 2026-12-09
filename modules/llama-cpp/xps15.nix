@@ -45,19 +45,6 @@
         "qwen3-4b" = qwen3-4b;
       };
 
-      opencodeModel = name: {
-        inherit name;
-        capabilities = {
-          tools = true;
-          input = [ "text" ];
-          output = [ "text" ];
-        };
-        limit = {
-          context = 16384;
-          output = 4096;
-        };
-        compatibility.maxTokensField = "max_tokens";
-      };
     in
     {
       environment.systemPackages = [ llama-cpp ];
@@ -94,21 +81,30 @@
           };
         };
       };
-
-      home-manager.sharedModules = [
-        {
-          programs.opencode.settings = {
-            providers.llamacpp = {
-              name = "llama.cpp (local)";
-              package = "@opencode/ai/providers/openai-compatible";
-              settings.baseURL = "http://127.0.0.1:8080/v1";
-              models = {
-                qwen3-4b = opencodeModel "Qwen3 4B";
-              };
-            };
-          };
-        }
-      ];
-
     };
+
+  users.khanhbui.home.base = {
+    programs.opencode.settings = {
+      providers.llama-cpp-xps15 = {
+        name = "llama.cpp (xps15)";
+        package = "@opencode/ai/providers/openai-compatible";
+        settings.baseURL = "http://llama-cpp-xps15:8080/v1";
+        models = {
+          qwen3-4b = {
+            name = "Qwen3 4B";
+            capabilities = {
+              tools = true;
+              input = [ "text" ];
+              output = [ "text" ];
+            };
+            limit = {
+              context = 16384;
+              output = 4096;
+            };
+            compatibility.maxTokensField = "max_tokens";
+          };
+        };
+      };
+    };
+  };
 }
