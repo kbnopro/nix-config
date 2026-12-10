@@ -38,7 +38,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs = {
-      url = "github:NixOS/nixpkgs/4e8fb7ec6c3a95ccc65b25cf193af99e23d96366";
+      url = "github:NixOS/nixpkgs/nixos-unstable";
     };
     nvf = {
       url = "github:notashelf/nvf";
