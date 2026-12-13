@@ -9,6 +9,7 @@
 
   flake.deploy.nodes.xps15 = {
     hostname = "kb-xps15";
+    remoteBuild = true;
     sshUser = "khanhbui";
     sshOpts = [
       "-A"
@@ -33,6 +34,7 @@
           [
             base
             nvidia-headless
+            immich
           ]
           |> lib.concat [
             (modulesPath + "/installer/scan/not-detected.nix")
